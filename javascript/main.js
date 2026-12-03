@@ -19,7 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initHeaderScroll();
   initMobileNav();
   initStaticFormGuards();
-  initPartialIncludes();
+  initActiveNavLinks();
 });
 
 /**
@@ -93,27 +93,99 @@ function initStaticFormGuards() {
   });
 }
 
+
 /**
- * 5. Partial HTML Loader Helper
- * Optional helper for secondary pages that use `data-partial="partials/..."`
- * when served over HTTP/HTTPS. Skips silently on `file://` protocol.
+ * 5. Active dynamic nav-link switcher. Changes as user scrolls
  */
-async function initPartialIncludes() {
-  const targets = document.querySelectorAll('[data-partial]');
-  if (!targets.length || window.location.protocol === 'file:') return;
+function initActiveNavLinks() {
+  const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+  const sectionLinks = navLinks
+    .map((link) => {
+      const href = link.getAttribute('href');
+      if (!href || !href.startsWith('#') || href.length < 2) return null;
 
-  await Promise.all(
-    Array.from(targets).map(async (container) => {
-      const partialPath = container.getAttribute('data-partial');
-      if (!partialPath) return;
-
+      let sectionId = href.slice(1);
       try {
-        const response = await fetch(partialPath);
-        if (!response.ok) return;
-        container.innerHTML = await response.text();
+        sectionId = decodeURIComponent(sectionId);
       } catch (error) {
-        console.warn(`Unable to load partial: ${partialPath}`, error);
+        // Keep the original fragment if it is not valid encoded text.
       }
+
+      const section = document.getElementById(sectionId);
+      return section ? { link, section } : null;
     })
-  );
+    .filter(Boolean);
+
+  if (!sectionLinks.length) return;
+
+  const navContainer = sectionLinks[0].link.closest('nav') || sectionLinks[0].link.parentElement;
+  const indicatorLinks = sectionLinks.filter(({ link }) => navContainer.contains(link));
+  let indicator = null;
+
+  if (indicatorLinks.length) {
+    if (window.getComputedStyle(navContainer).position === 'static') {
+      navContainer.style.position = 'relative';
+    }
+
+    indicator = document.createElement('span');
+    indicator.setAttribute('aria-hidden', 'true');
+    Object.assign(indicator.style, {
+      position: 'absolute',
+      top: '1.5px',
+      left: '0',
+      height: '2px',
+      borderRadius: '5px',
+      backgroundColor: '#cb30ac',
+      pointerEvents: 'none',
+      transition: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? 'none'
+        : 'transform 300ms ease, width 300ms ease',
+      willChange: 'transform, width',
+    });
+    navContainer.appendChild(indicator);
+  }
+
+  let activeSectionLink = null;
+
+  const setActiveLink = (active) => {
+    if (!active) return;
+
+    if (active !== activeSectionLink) {
+      activeSectionLink = active;
+      navLinks.forEach((link) => {
+        const isActive = link.getAttribute('href') === active.link.getAttribute('href');
+        link.classList.toggle('is-active', isActive);
+        if (isActive) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }
+
+    if (indicator && navContainer.contains(active.link)) {
+      const linkRect = active.link.getBoundingClientRect();
+      const containerRect = navContainer.getBoundingClientRect();
+      const x = linkRect.left - containerRect.left + navContainer.scrollLeft;
+      const y = linkRect.bottom - containerRect.top + navContainer.scrollTop - 2;
+      indicator.style.width = `${linkRect.width}px`;
+      indicator.style.transform = `translate(${x}px, ${y}px)`;
+    }
+  };
+
+  const updateActiveLink = () => {
+    const threshold = window.innerHeight * 0.35;
+    let active = sectionLinks[0];
+
+    sectionLinks.forEach((item) => {
+      if (item.section.getBoundingClientRect().top <= threshold) active = item;
+    });
+
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+      active = sectionLinks[sectionLinks.length - 1];
+    }
+
+    setActiveLink(active);
+  };
+
+  updateActiveLink();
+  window.addEventListener('scroll', updateActiveLink, { passive: true });
+  window.addEventListener('resize', updateActiveLink);
 }
