@@ -13,7 +13,8 @@
    9. Testimonials Section
    10. Admissions CTA & Inquiry Form Section
    11. Site Footer
-   12. Responsive Media Queries (Tablet & Mobile)
+   12. Light Glassmorphic Modals
+   13. Responsive Media Queries (Tablet & Mobile)
    ============================================================================ */
 
 /* ============================================================================
@@ -1015,7 +1016,7 @@ input {
 
 .admissions-banner {
   display: grid;
-  grid-template-columns: 0.98fr 1.02fr;
+  grid-template-rows: 4.5fr 1fr;
   align-items: center;
   gap: 44px;
   padding: clamp(28px, 4.5vw, 54px);
@@ -1024,6 +1025,24 @@ input {
     radial-gradient(circle at 86% 18%, rgba(203, 48, 172, 0.5) 0%, rgba(102, 18, 108, 0.82) 38%, #1b0624 85%);
   color: var(--text-white);
   box-shadow: 0 30px 60px -15px rgba(27, 6, 36, 0.36);
+}
+
+.admission-content {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+}
+
+.admission-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.admissions-btn {
+  font-size: 1rem;
+  padding: 15px 48px;
 }
 
 .admissions-pill {
@@ -1067,11 +1086,11 @@ input {
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 15px 18px;
+  padding: 15px 35px;
   border-radius: 18px;
   background-color: rgba(255, 255, 255, 0.06);
   border: 1px solid var(--border-dark);
-  margin-bottom: 26px;
+  width: fit-content;
 }
 
 .assessment-icon {
@@ -1106,8 +1125,11 @@ input {
 
 .contact-list {
   display: flex;
-  flex-direction: column;
-  gap: 12px;
+  flex-direction: row;
+  gap: 50px;
+  justify-content: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  padding-top: 30px; 
 }
 
 .contact-list li {
@@ -1125,26 +1147,25 @@ input {
   flex-shrink: 0;
 }
 
-/* Glassmorphic Form Panel */
+/* Light Glassmorphic Inquiry Form Panel (Modal Content) */
 .inquiry-card {
-  background-color: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 28px;
-  padding: 30px;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  padding: 6px 4px 2px;
+}
+
+.inquiry-card .eyebrow-pill {
+  margin-bottom: 12px;
 }
 
 .inquiry-title {
-  color: var(--text-white);
-  font-size: 1.32rem;
+  color: var(--text-heading);
+  font-size: 1.48rem;
   font-weight: 700;
   margin-bottom: 6px;
 }
 
 .inquiry-subtitle {
-  font-size: 0.84rem;
-  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.88rem;
+  color: var(--text-body);
   margin-bottom: 22px;
 }
 
@@ -1171,35 +1192,36 @@ input {
 }
 
 .form-label {
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.88);
+  color: var(--text-heading);
 }
 
 .form-control {
   width: 100%;
   padding: 11px 15px;
   border-radius: var(--radius-input);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background-color: rgba(255, 255, 255, 0.08);
-  color: var(--text-white);
-  font-size: 0.86rem;
+  border: 1px solid var(--border-light);
+  background-color: rgba(253, 248, 255, 0.85);
+  color: var(--text-heading);
+  font-size: 0.88rem;
   outline: none;
-  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast),
+    box-shadow var(--transition-fast);
 }
 
 .form-control::placeholder {
-  color: rgba(255, 255, 255, 0.45);
+  color: var(--text-muted);
 }
 
 .form-control:focus {
   border-color: var(--brand-primary);
-  background-color: rgba(255, 255, 255, 0.12);
+  background-color: var(--bg-base);
+  box-shadow: 0 0 0 3px rgba(203, 48, 172, 0.14);
 }
 
-/* Ensure dark color scheme for native date picker icon */
 .form-control[type='date'] {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 /* Radio Pill Selection */
@@ -1228,33 +1250,34 @@ input {
   gap: 8px;
   padding: 10px 12px;
   border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-light);
+  background-color: rgba(247, 242, 250, 0.75);
   font-size: 0.76rem;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.85);
-  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+  color: var(--text-body);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast),
+    color var(--transition-fast);
 }
 
 .radio-indicator {
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  border: 1.5px solid rgba(51, 10, 61, 0.35);
   flex-shrink: 0;
   position: relative;
 }
 
 .radio-pill input:checked + .radio-pill-box {
   border-color: var(--brand-primary);
-  background-color: rgba(203, 48, 172, 0.18);
-  color: var(--text-white);
+  background-color: var(--brand-primary-soft);
+  color: var(--text-heading);
 }
 
 .radio-pill input:checked + .radio-pill-box .radio-indicator {
   border-color: var(--brand-primary);
   background-color: var(--brand-primary);
-  box-shadow: inset 0 0 0 3px #2d0b3a;
+  box-shadow: inset 0 0 0 3px #ffffff;
 }
 
 .inquiry-submit {
@@ -1264,8 +1287,8 @@ input {
 
 .form-note {
   text-align: center;
-  font-size: 0.72rem;
-  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.74rem;
+  color: var(--text-muted);
 }
 
 /* ============================================================================
@@ -1460,7 +1483,252 @@ input {
 }
 
 /* ============================================================================
-   12. RESPONSIVE MEDIA QUERIES (TABLET <= 1024px, MOBILE <= 640px)
+   12. LIGHT GLASSMORPHIC MODALS
+   ============================================================================ */
+body.has-modal-open {
+  overflow: hidden;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: radial-gradient(circle at 70% 20%, rgba(203, 48, 172, 0.22), rgba(24, 6, 32, 0.56));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  opacity: 0;
+  transition: opacity 0.24s ease;
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal-backdrop.is-open {
+  opacity: 1;
+}
+
+.modal-dialog {
+  position: relative;
+  width: 100%;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  padding: 34px;
+  border-radius: 30px;
+  background:
+    radial-gradient(circle at 92% 6%, rgba(203, 48, 172, 0.14) 0%, rgba(255, 255, 255, 0) 44%),
+    linear-gradient(155deg, rgba(255, 253, 255, 0.94) 0%, rgba(247, 240, 252, 0.9) 100%);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid rgba(203, 48, 172, 0.22);
+  box-shadow:
+    0 32px 64px -16px rgba(51, 10, 61, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  color: var(--text-body);
+  transform: translateY(14px) scale(0.985);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.modal-backdrop.is-open .modal-dialog {
+  transform: translateY(0) scale(1);
+}
+
+.modal-dialog-md {
+  max-width: 600px;
+}
+
+.modal-dialog-lg {
+  max-width: 920px;
+}
+
+/* Custom subtle scrollbar inside tall modals */
+.modal-dialog::-webkit-scrollbar {
+  width: 8px;
+}
+
+.modal-dialog::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.modal-dialog::-webkit-scrollbar-thumb {
+  background: rgba(203, 48, 172, 0.24);
+  border-radius: 9999px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border-light);
+  background-color: rgba(255, 255, 255, 0.85);
+  color: var(--text-heading);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast),
+    color var(--transition-fast), transform var(--transition-fast);
+}
+
+.modal-close:hover {
+  background-color: var(--brand-primary-soft);
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+  transform: rotate(90deg);
+}
+
+.modal-close .material-symbols-outlined {
+  font-size: 20px;
+}
+
+.modal-header {
+  padding-right: 44px;
+  margin-bottom: 24px;
+}
+
+.modal-title {
+  font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+  font-weight: 700;
+  color: var(--text-heading);
+  margin-top: 12px;
+  margin-bottom: 8px;
+}
+
+.modal-subtitle {
+  font-size: 0.9rem;
+  color: var(--text-body);
+  line-height: 1.6;
+}
+
+.modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.modal-section-heading {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--text-heading);
+  margin-bottom: 12px;
+}
+
+.modal-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.modal-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.modal-glass-card {
+  padding: 18px 20px;
+  border-radius: 20px;
+  background-color: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(203, 48, 172, 0.16);
+  box-shadow: 0 8px 20px -12px rgba(51, 10, 61, 0.14);
+}
+
+.modal-glass-card h5 {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-heading);
+  margin-bottom: 8px;
+}
+
+.modal-glass-card p {
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--text-body);
+}
+
+.modal-glass-card p + .modal-list {
+  margin-top: 10px;
+}
+
+.modal-tag {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background-color: var(--brand-primary-soft);
+  color: var(--brand-primary);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.modal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.modal-list li,
+.modal-checklist-2col li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--text-body);
+}
+
+.modal-list li::before,
+.modal-checklist-2col li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--brand-primary);
+}
+
+.modal-checklist-2col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 20px;
+}
+
+.modal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(203, 48, 172, 0.16);
+}
+
+.modal-footer-note {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.modal-footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ============================================================================
+   13. RESPONSIVE MEDIA QUERIES (TABLET <= 1024px, MOBILE <= 640px)
    ============================================================================ */
 
 /* Tablet Breakpoint */
@@ -1503,15 +1771,32 @@ input {
     margin-bottom: 40px;
   }
 
-  .stages-grid,
-  .distinction-grid,
-  .testimonials-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .admissions-section {
+    padding-bottom: 72px;
   }
 
   .admissions-banner {
-    grid-template-columns: 1fr;
+    grid-template-rows: auto;
     gap: 36px;
+    padding: 40px;
+    border-radius: 30px;
+  }
+
+  .admission-content {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .contact-list {
+    flex-wrap: wrap;
+    gap: 20px 32px;
+  }
+
+  .stages-grid,
+  .distinction-grid,
+  .testimonials-grid,
+  .modal-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .footer-grid {
@@ -1598,12 +1883,57 @@ input {
     padding-block: 56px;
   }
 
+  .admissions-section {
+    padding-top: 20px;
+    padding-bottom: 56px;
+  }
+
+  .admissions-banner {
+    gap: 28px;
+    padding: 28px 20px;
+    border-radius: 24px;
+  }
+
+  .admission-content {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .admissions-title {
+    font-size: 1.0rem;
+  }
+
+  .admission-links {
+    align-items: flex-start;
+  }
+
+  .admissions-btn {
+    width: 100%;
+    font-size: 0.82rem;
+    padding: 10px 22px;
+  }
+
+  .assessment-box {
+    width: 100%;
+    padding: 14px 18px;
+  }
+
+  .contact-list {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding-top: 24px;
+  }
+
   .stages-grid,
   .distinction-grid,
   .testimonials-grid,
   .form-row-2,
   .radio-pill-group,
-  .footer-grid {
+  .footer-grid,
+  .modal-grid-2,
+  .modal-grid-3,
+  .modal-checklist-2col {
     grid-template-columns: 1fr;
   }
 
@@ -1613,14 +1943,33 @@ input {
     padding: 24px;
   }
 
-  .admissions-banner {
+  .modal-backdrop {
+    padding: 14px;
+  }
+
+  .modal-dialog {
+    max-height: calc(100vh - 28px);
     padding: 24px 18px;
-    border-radius: 28px;
+    border-radius: 24px;
+  }
+
+  .modal-close {
+    top: 14px;
+    right: 14px;
+  }
+
+  .modal-footer,
+  .modal-footer-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .modal-footer-actions .btn {
+    width: 100%;
   }
 
   .inquiry-card {
-    padding: 22px 18px;
-    border-radius: 22px;
+    padding: 4px 0 0;
   }
 
   .newsletter-form {
